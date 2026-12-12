@@ -1,4 +1,4 @@
-/* Lógica de interfaz: DOM + llamadas a la API. */
+/* UI logic: DOM + API calls. */
 (function () {
   "use strict";
 
@@ -27,7 +27,7 @@
         const data = await res.json();
         if (typeof data.detail === "string") detail = data.detail;
         else if (Array.isArray(data.detail)) detail = data.detail.map((d) => d.msg).join("; ");
-      } catch (_) { /* respuesta sin JSON */ }
+      } catch (_) { /* non-JSON response */ }
       throw new Error(detail);
     }
     return res.status === 204 ? null : res.json();
@@ -40,7 +40,7 @@
     remove: (id) => request(`${API}/${id}`, { method: "DELETE" }),
   };
 
-  // ---------- Mensajes ----------
+  // ---------- Messages ----------
 
   function showError(message) {
     errorBox.textContent = message;
@@ -52,13 +52,13 @@
     errorBox.textContent = "";
   }
 
-  // ---------- Render ----------
+  // ---------- Rendering ----------
 
   const ACTION_BUTTONS = {
-    complete: '<button class="btn btn-complete" data-action="complete">Completar</button>',
-    reopen: '<button class="btn btn-reopen" data-action="reopen">Reabrir</button>',
-    edit: '<button class="btn" data-action="edit">Editar</button>',
-    delete: '<button class="btn btn-delete" data-action="delete">Eliminar</button>',
+    complete: '<button class="btn btn-complete" data-action="complete">Complete</button>',
+    reopen: '<button class="btn btn-reopen" data-action="reopen">Reopen</button>',
+    edit: '<button class="btn" data-action="edit">Edit</button>',
+    delete: '<button class="btn btn-delete" data-action="delete">Delete</button>',
   };
 
   function viewRow(todo) {
@@ -80,16 +80,16 @@
         <td><span class="badge ${cls}">${L.statusLabel(todo.status)}</span></td>
         <td>
           <input type="text" class="edit-input" name="edit-title" maxlength="${L.MAX_TITLE}"
-                 aria-label="Título" value="${L.escapeHtml(todo.title)}">
+                 aria-label="Title" value="${L.escapeHtml(todo.title)}">
           <p class="edit-error" hidden></p>
         </td>
         <td>
           <textarea class="edit-input" name="edit-description" rows="2" maxlength="2000"
-                    aria-label="Descripción">${L.escapeHtml(todo.description)}</textarea>
+                    aria-label="Description">${L.escapeHtml(todo.description)}</textarea>
         </td>
         <td><div class="actions">
-          <button class="btn btn-primary" data-action="save">Guardar</button>
-          <button class="btn" data-action="cancel">Cancelar</button>
+          <button class="btn btn-primary" data-action="save">Save</button>
+          <button class="btn" data-action="cancel">Cancel</button>
         </div></td>
       </tr>`;
   }
@@ -114,12 +114,12 @@
       todos = await api.list();
       clearError();
     } catch (err) {
-      showError(`No se pudieron cargar las tareas: ${err.message}`);
+      showError(`Could not load tasks: ${err.message}`);
     }
     render();
   }
 
-  // ---------- Acciones ----------
+  // ---------- Actions ----------
 
   async function run(button, action) {
     button.disabled = true;
@@ -179,13 +179,13 @@
       case "save":
         return saveEdit(row, todo, button);
       case "delete":
-        if (confirm(`¿Eliminar la tarea "${todo.title}"?`)) {
+        if (confirm(`Delete the task "${todo.title}"?`)) {
           return run(button, () => api.remove(id));
         }
     }
   });
 
-  // Enter guarda y Escape cancela durante la edición.
+  // While editing, Enter saves and Escape cancels.
   body.addEventListener("keydown", (event) => {
     const row = event.target.closest("tr.editing");
     if (!row) return;

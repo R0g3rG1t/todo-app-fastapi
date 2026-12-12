@@ -1,4 +1,4 @@
-"""Endpoints REST de /api/todos."""
+"""REST endpoints for /api/todos."""
 import sqlite3
 from typing import List, Optional
 
@@ -13,7 +13,7 @@ router = APIRouter(prefix="/todos", tags=["todos"])
 def _fetch_or_404(conn: sqlite3.Connection, todo_id: int) -> Todo:
     row = conn.execute("SELECT * FROM todos WHERE id = ?", (todo_id,)).fetchone()
     if row is None:
-        raise HTTPException(status_code=404, detail="Tarea no encontrada")
+        raise HTTPException(status_code=404, detail="Task not found")
     return Todo(**dict(row))
 
 
@@ -48,13 +48,13 @@ def update_todo(todo_id: int, payload: TodoUpdate, conn: sqlite3.Connection = De
     _fetch_or_404(conn, todo_id)
     changes = payload.model_dump(exclude_unset=True)
     if "title" in changes and changes["title"] is None:
-        raise HTTPException(status_code=422, detail="El título no puede ser nulo")
+        raise HTTPException(status_code=422, detail="Title cannot be null")
     if "status" in changes and changes["status"] is None:
-        raise HTTPException(status_code=422, detail="El estado no puede ser nulo")
+        raise HTTPException(status_code=422, detail="Status cannot be null")
     if changes:
         if "status" in changes:
             changes["status"] = changes["status"].value
-        assignments = ", ".join(f"{col} = ?" for col in changes)  # columnas validadas por el esquema
+        assignments = ", ".join(f"{col} = ?" for col in changes)  # columns validated by the schema
         conn.execute(
             f"UPDATE todos SET {assignments} WHERE id = ?", (*changes.values(), todo_id)
         )

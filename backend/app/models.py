@@ -1,4 +1,4 @@
-"""Esquemas Pydantic de la API."""
+"""Pydantic schemas for the API."""
 from enum import Enum
 from typing import Optional
 
@@ -15,7 +15,7 @@ def _clean_title(value: Optional[str]) -> Optional[str]:
         return value
     value = value.strip()
     if not value:
-        raise ValueError("El título no puede estar vacío")
+        raise ValueError("Title cannot be empty")
     return value
 
 

@@ -1,4 +1,4 @@
-"""Acceso a la base de datos SQLite."""
+"""SQLite database access."""
 import os
 import sqlite3
 from pathlib import Path
@@ -7,7 +7,7 @@ DEFAULT_DB = Path(__file__).resolve().parent.parent / "todos.db"
 
 
 def get_db_path() -> str:
-    """Ruta de la BD; se puede sobrescribir con la variable de entorno TODOS_DB."""
+    """Database path; can be overridden with the TODOS_DB environment variable."""
     return os.environ.get("TODOS_DB", str(DEFAULT_DB))
 
 
@@ -35,7 +35,7 @@ def init_db() -> None:
 
 
 def get_db():
-    """Dependencia de FastAPI: abre una conexión por petición y la cierra al final."""
+    """FastAPI dependency: opens one connection per request and closes it afterwards."""
     conn = get_connection()
     try:
         yield conn

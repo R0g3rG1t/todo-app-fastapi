@@ -1,4 +1,4 @@
-"""Punto de entrada de la aplicación: API en /api y panel web en /."""
+"""Application entry point: API at /api and web dashboard at /."""
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -20,6 +20,6 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="To-Do API", version="1.0.0", lifespan=lifespan)
 app.include_router(router, prefix="/api")
 
-# El panel se sirve solo si existe la carpeta frontend (se crea en la Parte 2).
+# Serve the dashboard only if the frontend folder exists.
 if FRONTEND_DIR.is_dir():
     app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")

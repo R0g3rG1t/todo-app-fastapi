@@ -1,57 +1,57 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en-US">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Panel de tareas</title>
+  <title>Task Dashboard</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="container">
     <header class="page-header">
-      <h1>Panel de tareas</h1>
-      <p class="subtitle">Crea, completa, edita y elimina tus tareas.</p>
+      <h1>Task Dashboard</h1>
+      <p class="subtitle">Create, complete, edit, and delete your tasks.</p>
     </header>
 
-    <section class="summary" aria-label="Resumen">
+    <section class="summary" aria-label="Summary">
       <div class="stat"><span class="stat-value" id="count-total">0</span><span class="stat-label">Total</span></div>
-      <div class="stat stat-pending"><span class="stat-value" id="count-pending">0</span><span class="stat-label">Pendientes</span></div>
-      <div class="stat stat-done"><span class="stat-value" id="count-done">0</span><span class="stat-label">Completadas</span></div>
+      <div class="stat stat-pending"><span class="stat-value" id="count-pending">0</span><span class="stat-label">Pending</span></div>
+      <div class="stat stat-done"><span class="stat-value" id="count-done">0</span><span class="stat-label">Completed</span></div>
     </section>
 
     <div id="error" class="alert" role="alert" hidden></div>
 
     <section class="card">
-      <h2>Nueva tarea</h2>
+      <h2>New task</h2>
       <form id="create-form" novalidate>
         <div class="field">
-          <label for="title">Título *</label>
-          <input id="title" name="title" type="text" maxlength="200" placeholder="¿Qué hay que hacer?" required>
+          <label for="title">Title *</label>
+          <input id="title" name="title" type="text" maxlength="200" placeholder="What needs to be done?" required>
         </div>
         <div class="field">
-          <label for="description">Descripción</label>
-          <textarea id="description" name="description" rows="2" maxlength="2000" placeholder="Detalles (opcional)"></textarea>
+          <label for="description">Description</label>
+          <textarea id="description" name="description" rows="2" maxlength="2000" placeholder="Details (optional)"></textarea>
         </div>
-        <button type="submit" class="btn btn-primary">Crear tarea</button>
+        <button type="submit" class="btn btn-primary">Create task</button>
       </form>
     </section>
 
     <section class="card">
-      <h2>Tareas</h2>
+      <h2>Tasks</h2>
       <div class="table-wrap">
         <table class="todo-table">
           <thead>
             <tr>
-              <th>Estado</th>
-              <th>Título</th>
-              <th>Descripción</th>
-              <th class="col-actions">Acciones</th>
+              <th>Status</th>
+              <th>Title</th>
+              <th>Description</th>
+              <th class="col-actions">Actions</th>
             </tr>
           </thead>
           <tbody id="todo-body"></tbody>
         </table>
       </div>
-      <p id="empty" class="empty" hidden>No hay tareas todavía. ¡Crea la primera!</p>
+      <p id="empty" class="empty" hidden>No tasks yet. Create your first one!</p>
     </section>
   </main>
 

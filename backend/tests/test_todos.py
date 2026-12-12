@@ -1,4 +1,4 @@
-def create(client, title="Tarea", description=None):
+def create(client, title="Task", description=None):
     body = {"title": title}
     if description is not None:
         body["description"] = description
@@ -10,21 +10,21 @@ def create(client, title="Tarea", description=None):
 # ---------- POST ----------
 
 def test_create_with_description(client):
-    todo = create(client, "Comprar pan", "Integral")
+    todo = create(client, "Buy bread", "Whole wheat")
     assert todo["id"] > 0
-    assert todo["title"] == "Comprar pan"
-    assert todo["description"] == "Integral"
+    assert todo["title"] == "Buy bread"
+    assert todo["description"] == "Whole wheat"
     assert todo["status"] == "pending"
     assert todo["created_at"]
 
 
 def test_create_without_description(client):
-    todo = create(client, "Solo título")
+    todo = create(client, "Title only")
     assert todo["description"] is None
 
 
 def test_create_trims_title(client):
-    assert create(client, "  Hola  ")["title"] == "Hola"
+    assert create(client, "  Hello  ")["title"] == "Hello"
 
 
 def test_create_missing_title(client):
@@ -39,7 +39,7 @@ def test_create_title_too_long(client):
     assert client.post("/api/todos", json={"title": "a" * 201}).status_code == 422
 
 
-# ---------- GET lista ----------
+# ---------- GET list ----------
 
 def test_list_empty(client):
     r = client.get("/api/todos")
@@ -66,33 +66,35 @@ def test_list_invalid_filter(client):
     assert client.get("/api/todos", params={"status": "foo"}).status_code == 422
 
 
-# ---------- GET detalle ----------
+# ---------- GET detail ----------
 
 def test_get_detail(client):
-    todo = create(client, "Detalle", "desc")
+    todo = create(client, "Detail", "desc")
     r = client.get(f"/api/todos/{todo['id']}")
     assert r.status_code == 200
     assert r.json() == todo
 
 
 def test_get_not_found(client):
-    assert client.get("/api/todos/999").status_code == 404
+    r = client.get("/api/todos/999")
+    assert r.status_code == 404
+    assert r.json()["detail"] == "Task not found"
 
 
 # ---------- PATCH ----------
 
 def test_patch_title(client):
-    todo = create(client, "Viejo", "d")
-    r = client.patch(f"/api/todos/{todo['id']}", json={"title": "Nuevo"})
+    todo = create(client, "Old", "d")
+    r = client.patch(f"/api/todos/{todo['id']}", json={"title": "New"})
     assert r.status_code == 200
-    assert r.json()["title"] == "Nuevo"
+    assert r.json()["title"] == "New"
     assert r.json()["description"] == "d"
 
 
 def test_patch_description(client):
-    todo = create(client, "T", "vieja")
-    r = client.patch(f"/api/todos/{todo['id']}", json={"description": "nueva"})
-    assert r.json()["description"] == "nueva"
+    todo = create(client, "T", "old")
+    r = client.patch(f"/api/todos/{todo['id']}", json={"description": "new"})
+    assert r.json()["description"] == "new"
     assert r.json()["title"] == "T"
 
 
@@ -122,7 +124,7 @@ def test_reopen(client):
 
 
 def test_patch_empty_body_is_noop(client):
-    todo = create(client, "Igual")
+    todo = create(client, "Same")
     r = client.patch(f"/api/todos/{todo['id']}", json={})
     assert r.status_code == 200
     assert r.json() == todo
@@ -161,7 +163,7 @@ def test_delete_not_found(client):
     assert client.delete("/api/todos/999").status_code == 404
 
 
-# ---------- Persistencia ----------
+# ---------- Persistence ----------
 
 def test_data_persists_across_clients(tmp_path, monkeypatch):
     from fastapi.testclient import TestClient
@@ -169,16 +171,16 @@ def test_data_persists_across_clients(tmp_path, monkeypatch):
 
     monkeypatch.setenv("TODOS_DB", str(tmp_path / "persist.db"))
     with TestClient(app) as c1:
-        create(c1, "Persistente")
+        create(c1, "Persistent")
     with TestClient(app) as c2:
-        assert [t["title"] for t in c2.get("/api/todos").json()] == ["Persistente"]
+        assert [t["title"] for t in c2.get("/api/todos").json()] == ["Persistent"]
 
 
-# ---------- Frontend servido por FastAPI ----------
+# ---------- Frontend served by FastAPI ----------
 
 def test_serves_frontend(client):
     r = client.get("/")
     assert r.status_code == 200
-    assert "Panel de tareas" in r.text
+    assert "Task Dashboard" in r.text
     assert client.get("/logic.js").status_code == 200
     assert client.get("/app.js").status_code == 200

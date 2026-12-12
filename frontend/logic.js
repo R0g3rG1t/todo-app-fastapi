@@ -1,4 +1,4 @@
-/* Funciones puras del panel: sin DOM ni red, para poder testearlas con Node. */
+/* Pure dashboard functions: no DOM or network access, so they can be tested with Node. */
 (function (root) {
   "use strict";
 
@@ -24,11 +24,11 @@
       .replace(/'/g, "&#39;");
   }
 
-  /** Devuelve null si el título es válido, o un mensaje de error. */
+  /** Returns null if the title is valid, or an error message otherwise. */
   function validateTitle(title) {
     const clean = (title || "").trim();
-    if (!clean) return "El título es obligatorio.";
-    if (clean.length > MAX_TITLE) return `El título no puede superar ${MAX_TITLE} caracteres.`;
+    if (!clean) return "Title is required.";
+    if (clean.length > MAX_TITLE) return `Title cannot exceed ${MAX_TITLE} characters.`;
     return null;
   }
 
@@ -37,18 +37,18 @@
   }
 
   function statusLabel(status) {
-    return status === "done" ? "Completada" : "Pendiente";
+    return status === "done" ? "Completed" : "Pending";
   }
 
-  /** Acciones disponibles para una tarea según su estado. */
+  /** Actions available for a task based on its status. */
   function actionsFor(todo) {
     const toggle = todo.status === "done" ? "reopen" : "complete";
     return [toggle, "edit", "delete"];
   }
 
   /**
-   * Construye el cuerpo del PATCH con solo los campos que cambiaron.
-   * Recorta espacios; una descripción vacía se guarda como null.
+   * Builds the PATCH body with only the fields that changed.
+   * Trims whitespace; an empty description is stored as null.
    */
   function buildUpdatePayload(original, edited) {
     const payload = {};
