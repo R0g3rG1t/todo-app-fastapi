@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de tareas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>Panel de tareas</h1>
+      <p class="subtitle">Crea, completa, edita y elimina tus tareas.</p>
+    </header>
+
+    <section class="summary" aria-label="Resumen">
+      <div class="stat"><span class="stat-value" id="count-total">0</span><span class="stat-label">Total</span></div>
+      <div class="stat stat-pending"><span class="stat-value" id="count-pending">0</span><span class="stat-label">Pendientes</span></div>
+      <div class="stat stat-done"><span class="stat-value" id="count-done">0</span><span class="stat-label">Completadas</span></div>
+    </section>
+
+    <div id="error" class="alert" role="alert" hidden></div>
+
+    <section class="card">
+      <h2>Nueva tarea</h2>
+      <form id="create-form" novalidate>
+        <div class="field">
+          <label for="title">Título *</label>
+          <input id="title" name="title" type="text" maxlength="200" placeholder="¿Qué hay que hacer?" required>
+        </div>
+        <div class="field">
+          <label for="description">Descripción</label>
+          <textarea id="description" name="description" rows="2" maxlength="2000" placeholder="Detalles (opcional)"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Crear tarea</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Tareas</h2>
+      <div class="table-wrap">
+        <table class="todo-table">
+          <thead>
+            <tr>
+              <th>Estado</th>
+              <th>Título</th>
+              <th>Descripción</th>
+              <th class="col-actions">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="todo-body"></tbody>
+        </table>
+      </div>
+      <p id="empty" class="empty" hidden>No hay tareas todavía. ¡Crea la primera!</p>
+    </section>
+  </main>
+
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
